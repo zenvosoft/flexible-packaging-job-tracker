@@ -1,0 +1,7 @@
+{{define "content"}}
+<div class="page-head"><h1>Dashboard</h1><form class="inline" method="get" action="/find"><input name="q" type="search" placeholder="Scan a reel or job" aria-label="Scan a reel or job" autofocus><button type="submit">Find</button></form></div>
+<div class="stats"><div class="stat"><strong>{{.D.Open}}</strong><span>open jobs</span></div><div class="stat{{if .D.Late}} bad{{end}}"><strong>{{.D.Late}}</strong><span>late</span></div><div class="stat"><strong>{{len .D.Running}}</strong><span>machines running</span></div><div class="stat"><strong>{{len .D.Curing}}</strong><span>reels curing</span></div><div class="stat{{if .D.Held}} bad{{end}}"><strong>{{len .D.Held}}</strong><span>reels on hold</span></div><div class="stat"><strong>{{printf "%.0f" .D.ReadyKg}} kg</strong><span>finished, not delivered</span></div></div>
+<h2>On the machines</h2>{{template "runtable" .D.Running}}
+<h2>Next due</h2><div class="cards">{{range .D.Jobs}}<section class="card"><div class="page-head"><h3><a href="/jobs/{{.ID}}">{{.Number}}</a> {{.Product}}</h3>{{badge .StatusKind .StatusText}}</div><p class="hint">{{.Customer}}, due {{date .Due}}, {{printf "%.0f" .FinishedKg}} of {{printf "%.0f" .OrderedKg}} kg finished</p>{{template "steps" .StepViews}}</section>{{else}}<p class="empty">No open jobs.</p>{{end}}</div>
+{{if .D.Held}}<h2>On hold</h2>{{template "reeltable" .D.Held}}{{end}}
+{{if .D.Curing}}<h2>Curing</h2>{{template "reeltable" .D.Curing}}{{end}}{{end}}

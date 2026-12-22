@@ -1,0 +1,3 @@
+{{define "content"}}<h1>Scan or find</h1>
+<section class="card"><form class="inline" method="get" action="/find"><div class="field grow"><label for="q">Reel, job, supplier lot, customer or product</label><input class="large" id="q" name="q" type="search" value="{{.D.F.Get "q"}}" autofocus autocomplete="off"></div><button class="big" type="submit">Find</button></form></section>
+{{if .D.Asked}}<h2>Reels</h2>{{template "reeltable" .D.Reels}}<h2>Jobs</h2><section class="card">{{if .D.Jobs}}<ul class="plain">{{range .D.Jobs}}<li><a href="/jobs/{{.ID}}">{{.Number}}</a> {{.Product}}, {{.Customer}} {{badge .StatusKind .StatusText}}</li>{{end}}</ul>{{else}}<p class="empty">No job matches.</p>{{end}}</section>{{end}}{{end}}

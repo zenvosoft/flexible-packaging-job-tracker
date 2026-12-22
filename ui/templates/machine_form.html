@@ -1,0 +1,1 @@
+{{define "content"}}<section class="card narrow left"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}{{input .D.F "name" "Name" "text" "required" "maxlength=60"}}{{choose .D.F "process" "Process" .D.X.Processes "required"}}{{checkbox .D.F "active" "In use"}}{{template "buttons" .D}}</form></section>{{end}}

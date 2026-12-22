@@ -1,0 +1,13 @@
+{{define "history"}}<section class="card no-print"><h2>History</h2>
+{{if .}}<ul class="plain">{{range .}}<li><span class="hint">{{datetime .CreatedAt}}</span> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>{{else}}<p class="empty">Nothing recorded yet.</p>{{end}}</section>{{end}}
+{{define "buttons"}}<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.Back}}">Cancel</a></div>{{end}}
+{{define "m"}}{{printf "%.0f" .}} m{{end}}
+{{define "kg"}}{{printf "%.1f" .}} kg{{end}}
+{{define "steps"}}<div class="steps">{{range .}}<div class="step"><div class="step-top"><span>{{.Name}}{{if .Running}} <b class="live">running</b>{{end}}</span><span>{{printf "%.0f" .Pct}}%</span></div><div class="track"><span style="width:{{printf "%.0f" .Pct}}%"></span></div></div>{{end}}</div>{{end}}
+{{define "reelstate"}}{{if and (eq .Status "free") .Curing}}{{badge "warn" "Curing"}} <span class="hint">until {{datetime .ReadyAt}}</span>{{else}}{{badge .StatusKind .StatusText}}{{end}}{{if .Note}} <span class="hint">{{.Note}}</span>{{end}}{{end}}
+{{define "reeltable"}}<div class="table-wrap"><table><thead><tr><th>Reel</th><th>What</th><th>Film or product</th><th>Job or lot</th><th class="num">Width</th><th class="num">Left</th><th class="num">Weight</th><th>State</th><th>Place</th></tr></thead>
+<tbody>{{range .}}<tr><td><a href="/reels/{{.ID}}">{{.Number}}</a></td><td>{{.KindText}}</td><td>{{.Title}}</td><td>{{if .JobID}}<a href="/jobs/{{.JobID}}">{{.Job.Number}}</a>{{if .Lane}} lane {{.Lane}}{{end}}{{else}}{{.Lot}} <span class="hint">{{.Supplier}}</span>{{end}}</td><td class="num">{{num .Width}} mm</td><td class="num">{{template "m" .Metres}}</td><td class="num">{{template "kg" .Kg}}</td><td>{{template "reelstate" .}}</td><td>{{.Place}}</td></tr>
+{{else}}<tr><td colspan="9" class="empty">No reels.</td></tr>{{end}}</tbody></table></div>{{end}}
+{{define "runtable"}}<div class="table-wrap"><table><thead><tr><th>Job</th><th>Product</th><th>Step</th><th>Machine</th><th>Started</th><th>Finished</th><th class="num">Good</th><th class="num">Waste</th><th></th></tr></thead>
+<tbody>{{range .}}<tr><td><a href="/jobs/{{.JobID}}">{{.Job.Number}}</a></td><td>{{.Job.Product}}</td><td>{{.StepText}}</td><td>{{.Machine.Name}}</td><td>{{datetime .CreatedAt}} <span class="hint">{{.Operator}}</span></td><td>{{if .Running}}{{badge "info" "Running"}}{{else}}{{datetime .EndedAt}}{{end}}</td><td class="num">{{template "m" .Good}}</td><td class="num">{{template "m" .Wasted}} <span class="hint">{{pct .WastePct}}</span></td><td><a href="/runs/{{.ID}}">Open</a></td></tr>
+{{else}}<tr><td colspan="9" class="empty">No runs.</td></tr>{{end}}</tbody></table></div>{{end}}

@@ -1,0 +1,2 @@
+{{define "content"}}<div class="page-head"><h1>Runs</h1><a class="button ghost" href="{{.D.Export}}">Export CSV</a></div>
+<form class="filters" method="get" action="/runs">{{input .D.F "q" "Job, product, machine or operator" "search"}}{{choose .D.F "state" "Show" .D.States}}{{input .D.F "from" "Started from" "date"}}{{input .D.F "to" "Started to" "date"}}<button type="submit">Show</button><a class="button ghost" href="/runs">Clear</a></form>{{template "runtable" .D.Rows}}{{pager .D.Pager}}<p class="hint">Start a run on the page of its job.</p>{{end}}

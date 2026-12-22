@@ -1,0 +1,5 @@
+{{define "content"}}<div class="page-head"><h1>Jobs</h1>{{if can $ "supervisor"}}<a class="button" href="/jobs/new">Add job</a>{{end}}</div>
+<form class="filters" method="get" action="/jobs">{{input .D.F "q" "Number, customer or product" "search"}}{{choose .D.F "state" "Show" .D.States}}<button type="submit">Show</button><a class="button ghost" href="/jobs">Clear</a></form>
+<div class="table-wrap"><table><thead><tr><th>Job</th><th>Product</th><th>Customer</th><th>Due</th><th class="num">Ordered</th><th class="num">Finished</th><th class="num">Delivered</th><th>Progress</th><th>State</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td><a href="/jobs/{{.ID}}">{{.Number}}</a></td><td>{{.Product}}</td><td>{{.Customer}}</td><td>{{date .Due}}</td><td class="num">{{printf "%.0f" .OrderedKg}} kg</td><td class="num">{{printf "%.0f" .FinishedKg}} kg</td><td class="num">{{printf "%.0f" .SentKg}} kg</td><td class="wide">{{template "steps" .StepViews}}</td><td>{{badge .StatusKind .StatusText}}</td></tr>
+{{else}}<tr><td colspan="9" class="empty">No jobs found.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}{{end}}
